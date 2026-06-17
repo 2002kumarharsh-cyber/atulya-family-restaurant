@@ -1,26 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap');
+
 @import "tailwindcss";
 
+/* ============================================================
+   TAILWIND V4 THEME CONFIGURATION
+   ============================================================ */
+@theme {
+  /* Fonts */
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-dm-sans: 'DM Sans', system-ui, sans-serif;
+  --font-outfit: 'Outfit', system-ui, sans-serif;
+
+  /* Gold Colors */
+  --color-gold-50: #fdf8ee;
+  --color-gold-100: #f8edcc;
+  --color-gold-200: #f0d999;
+  --color-gold-300: #e8c566;
+  --color-gold-400: #deb04d;
+  --color-gold-500: #C8A45C;
+  --color-gold-600: #9E7B3C;
+  --color-gold-700: #7a5e2e;
+  --color-gold-800: #5c4522;
+  --color-gold-900: #3d2e17;
+
+  /* Teal Colors */
+  --color-teal-50: #e8f7f7;
+  --color-teal-100: #c4ebeb;
+  --color-teal-200: #8dd7d7;
+  --color-teal-300: #56c3c3;
+  --color-teal-400: #4AACAC;
+  --color-teal-500: #2D8B8B;
+  --color-teal-600: #1E6B6B;
+  --color-teal-700: #154f4f;
+  --color-teal-800: #0d3333;
+  --color-teal-900: #061a1a;
+
+  /* Charcoal Colors */
+  --color-charcoal-50: #f5f5f6;
+  --color-charcoal-100: #e0e0e2;
+  --color-charcoal-200: #b8b8bc;
+  --color-charcoal-300: #909096;
+  --color-charcoal-400: #686870;
+  --color-charcoal-500: #3D3D42;
+  --color-charcoal-600: #2A2A2E;
+  --color-charcoal-700: #1A1A1E;
+  --color-charcoal-800: #111114;
+  --color-charcoal-900: #08080a;
+
+  /* Ivory Colors */
+  --color-ivory-50: #FFFFFF;
+  --color-ivory-100: #FFF8F0;
+  --color-ivory-200: #FAF7F2;
+  --color-ivory-300: #F2EFEA;
+  --color-ivory-400: #E8E3DC;
+
+  /* Rose & Walnut */
+  --color-rose-400: #C4707E;
+  --color-rose-500: #b85c6a;
+  --color-walnut-400: #a07820;
+  --color-walnut-500: #8B6914;
+  --color-walnut-600: #6e5310;
+
+  /* Box Shadows */
+  --shadow-gold: 0 4px 24px rgba(200, 164, 92, 0.3);
+  --shadow-gold-lg: 0 8px 40px rgba(200, 164, 92, 0.4);
+  --shadow-dark: 0 8px 40px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 2px 20px rgba(0,0,0,0.08);
+  --shadow-card-hover: 0 8px 40px rgba(0,0,0,0.15);
+}
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-gold: #C8A45C;
+  --color-gold-light: #E8D5A3;
+  --color-gold-dark: #9E7B3C;
+  --color-teal: #2D8B8B;
+  --color-charcoal: #2A2A2E;
+  --color-charcoal-deep: #1A1A1E;
+  --color-ivory: #FAF7F2;
+  --color-marble: #F2EFEA;
+  --color-cream: #FFF8F0;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background-color: #FAF7F2;
+  color: #1A1A1E;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  line-height: 1.15;
+}
+
+h4, h5, h6 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  line-height: 1.3;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8A45C;
+  border-radius: 3px;
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #C8A45C 0%, #E8D5A3 50%, #9E7B3C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #C8A45C 0%, #E8D5A3 50%, #9E7B3C 100%);
+}
+
+.bg-card-overlay {
+  background: linear-gradient(180deg, transparent 40%, rgba(26,26,30,0.9) 100%);
+}
+
+.section-label {
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #9E7B3C;
+}
+
+.nav-glass {
+  background: rgba(26, 26, 30, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(200, 164, 92, 0.15);
+}
+
+.glass-card {
+  background: rgba(255,255,255,0.10);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.20);
+  border-radius: 1rem;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 9999px;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  background: linear-gradient(135deg, #C8A45C 0%, #E8D5A3 50%, #9E7B3C 100%);
+  color: #1A1A1E;
+  box-shadow: 0 4px 24px rgba(200, 164, 92, 0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+}
+.btn-gold:hover {
+  box-shadow: 0 8px 40px rgba(200, 164, 92, 0.4);
+  transform: scale(1.03);
+}
+.btn-gold:active {
+  transform: scale(1.0);
+}
+
+.btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 9999px;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: 2px solid #C8A45C;
+  color: #C8A45C;
+  background: transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-outline-gold:hover {
+  background: #C8A45C;
+  color: #1A1A1E;
+  transform: scale(1.03);
+}
+
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 9999px;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  background: #1A1A1E;
+  color: #FAF7F2;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+}
+.btn-dark:hover {
+  background: #2A2A2E;
+  transform: scale(1.03);
+}
+
+.btn-teal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 9999px;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  background: #2D8B8B;
+  color: white;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  box-shadow: 0 4px 20px rgba(45,139,139,0.3);
+}
+.btn-teal:hover {
+  background: #4AACAC;
+  transform: scale(1.03);
+}
+
+.container-pad {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+@media (min-width: 640px) {
+  .container-pad {
+    padding: 0 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .container-pad {
+    padding: 0 2rem;
+  }
+}
+
+.section-pad {
+  padding: 5rem 0;
+}
+@media (min-width: 768px) {
+  .section-pad {
+    padding: 7rem 0;
+  }
+}
+
+.gallery-item img {
+  transition: transform 0.5s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+.menu-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+}
+
+.mobile-cta-bar {
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.15);
+}
+
+.shadow-gold {
+  box-shadow: 0 4px 24px rgba(200, 164, 92, 0.3);
+}
+.shadow-gold-lg {
+  box-shadow: 0 8px 40px rgba(200, 164, 92, 0.4);
+}
+.shadow-card {
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+}
+.shadow-card-hover {
+  box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+}
+.shadow-dark {
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+}
+
+.lightbox-overlay {
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Hide scrollbar but allow scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::selection {
+  background: rgba(200, 164, 92, 0.3);
+  color: #1A1A1E;
+}
+
+/* Font utilities */
+.font-playfair { font-family: 'Playfair Display', Georgia, serif; }
+.font-cormorant { font-family: 'Cormorant Garamond', Georgia, serif; }
+.font-dm { font-family: 'DM Sans', system-ui, sans-serif; }
+.font-outfit { font-family: 'Outfit', system-ui, sans-serif; }
